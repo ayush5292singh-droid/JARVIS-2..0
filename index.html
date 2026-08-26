@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#02070a">
+  <title>JARVIS AI</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- MAIN JARVIS -->
+  <main id="jarvis">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+
+      <div>
+        <div class="brand">J.A.R.V.I.S</div>
+        <div class="subtitle">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
+      </div>
+
+      <div class="online">
+        <span></span>
+        SYSTEM ONLINE
+      </div>
+
+    </header>
+
+
+    <!-- HUD -->
+    <section class="hud">
+
+      <div class="orb-container" id="orb">
+
+        <div class="ring ring1"></div>
+        <div class="ring ring2"></div>
+        <div class="ring ring3"></div>
+
+        <div class="core">
+          <div class="core-light"></div>
+        </div>
+
+      </div>
+
+
+      <div class="state" id="state">
+        STANDBY
+      </div>
+
+      <div class="response" id="response">
+        Good evening. Systems are ready.
+      </div>
+
+    </section>
+
+
+    <!-- INFORMATION CARDS -->
+    <section class="cards">
+
+      <div class="card">
+        <small>VOICE</small>
+        <strong id="voiceStatus">READY</strong>
+      </div>
+
+      <div class="card">
+        <small>SEARCH</small>
+        <strong>GOOGLE</strong>
+      </div>
+
+      <div class="card">
+        <small>MODE</small>
+        <strong>COMMAND</strong>
+      </div>
+
+      <div class="card">
+        <small>API</small>
+        <strong>NOT REQUIRED</strong>
+      </div>
+
+    </section>
+
+
+    <!-- COMMAND AREA -->
+    <section class="command-area">
+
+      <input
+        id="commandInput"
+        type="text"
+        placeholder="Say or type a command..."
+        autocomplete="off"
+      >
+
+      <button id="sendButton">SEND</button>
+
+      <button id="micButton" class="mic">
+        🎙️
+      </button>
+
+    </section>
+
+
+    <!-- QUICK COMMANDS -->
+    <section class="quick">
+
+      <button data-command="Hey Jarvis">ACTIVATE</button>
+
+      <button data-command="Search Google artificial intelligence">
+        GOOGLE
+      </button>
+
+      <button data-command="Open YouTube">
+        YOUTUBE
+      </button>
+
+      <button data-command="What time is it">
+        TIME
+      </button>
+
+      <button data-command="Open Physics Wallah">
+        PW
+      </button>
+
+      <button data-command="Go back">
+        BACK
+      </button>
+
+      <button data-command="Disappear">
+        HIDE
+      </button>
+
+    </section>
+
+
+    <!-- LOG -->
+    <section class="console">
+
+      <div class="console-title">
+        SYSTEM LOG
+      </div>
+
+      <div id="log"></div>
+
+    </section>
+
+
+  </main>
+
+
+  <!-- HIDDEN SCREEN -->
+  <div id="hiddenScreen">
+
+    <div class="hiddenText">
+      JARVIS STANDBY
+    </div>
+
+    <button id="showButton">
+      SHOW JARVIS
+    </button>
+
+  </div>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
