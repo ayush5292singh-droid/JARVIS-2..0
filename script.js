@@ -1,228 +1,118 @@
-/* ==================================
-   IMPROVED VOICE SYSTEM
-================================== */
+/* ================================
+   VOICE → SEARCH BOX
+================================ */
 
 const SpeechRecognition =
   window.SpeechRecognition ||
   window.webkitSpeechRecognition;
 
-let recognition = null;
-let listening = false;
+let recognition;
 
 if (SpeechRecognition) {
 
   recognition = new SpeechRecognition();
 
-  // Better listening
-  recognition.continuous = false;
-  recognition.interimResults = true;
-
-  // English
   recognition.lang = "en-IN";
+  recognition.continuous = false;
+  recognition.interimResults = false;
 
-  recognition.maxAlternatives = 3;
+  recognition.onstart = function () {
 
-
-  recognition.onstart = () => {
-
-    listening = true;
+    state.textContent = "LISTENING";
+    voiceStatus.textContent = "LISTENING";
 
     jarvis.classList.add("listening");
 
-    state.textContent = "LISTENING";
-
-    voiceStatus.textContent = "LISTENING";
-
-    display("I'm listening...");
-
-    systemLog("Microphone activated.");
+    display("Speak now...");
 
   };
 
+  recognition.onresult = function (event) {
 
-  recognition.onresult = (event) => {
+    const spokenText =
+      event.results[0][0].transcript;
 
-    let finalText = "";
-    let interimText = "";
+    // Put voice text directly into the box
+    input.value = spokenText;
 
-    for (
-      let i = event.resultIndex;
-      i < event.results.length;
-      i++
-    ) {
+    display("Voice command captured.");
 
-      const result = event.results[i];
-
-      if (result.isFinal) {
-
-        finalText +=
-          result[0].transcript;
-
-      } else {
-
-        interimText +=
-          result[0].transcript;
-
-      }
-
-    }
-
-
-    // Show what JARVIS is hearing
-    const liveText =
-      finalText || interimText;
-
-    input.value = liveText;
-
-
-    if (interimText) {
-
-      display(
-        "Hearing: " + interimText
-      );
-
-    }
-
-
-    // Execute automatically
-    if (finalText.trim()) {
-
-      input.value = finalText;
-
-      systemLog(
-        "Voice command: " +
-        finalText
-      );
-
-      processCommand(finalText);
-
-      input.value = "";
-
-    }
-
-  };
-
-
-  recognition.onerror = (event) => {
-
-    console.log(
-      "Voice error:",
-      event.error
+    systemLog(
+      "Voice → " + spokenText
     );
 
-    listening = false;
-
-    jarvis.classList.remove(
-      "listening"
-    );
-
-    state.textContent =
-      "STANDBY";
-
-    voiceStatus.textContent =
-      "READY";
-
-
-    if(event.error === "not-allowed") {
-
-      display(
-        "Microphone permission was denied."
-      );
-
-    }
-
-    else if(
-      event.error === "no-speech"
-    ) {
-
-      display(
-        "I didn't hear anything. Try again."
-      );
-
-    }
-
-    else {
-
-      display(
-        "Voice error. Please try again."
-      );
-
-    }
-
   };
 
-
-  recognition.onend = () => {
-
-    listening = false;
-
-    jarvis.classList.remove(
-      "listening"
-    );
-
-    state.textContent =
-      "STANDBY";
-
-    voiceStatus.textContent =
-      "READY";
-
-  };
-
-}
-
-
-/* ==================================
-   START LISTENING
-================================== */
-
-function listen() {
-
-  if (!recognition) {
+  recognition.onerror = function () {
 
     display(
-      "Voice recognition isn't supported in this browser."
+      "I couldn't hear you. Try again."
     );
 
-    return;
-  }
+  };
 
+  recognition.onend = function () {
 
-  if (listening) {
+    jarvis.classList.remove("listening");
 
-    recognition.stop();
+    state.textContent = "STANDBY";
+    voiceStatus.textContent = "READY";
 
-    return;
-  }
-
-
-  try {
-
-    recognition.start();
-
-  } catch(error) {
-
-    console.log(error);
-
-  }
+  };
 
 }
 
 
-/* ==================================
+/* ================================
    MICROPHONE BUTTON
-================================== */
+================================ */
 
 micButton.addEventListener(
   "click",
-  listen
+  function () {
+
+    if (!recognition) {
+
+      display(
+        "Voice recognition is not supported."
+      );
+
+      return;
+    }
+
+    try {
+
+      recognition.start();
+
+    } catch(error) {
+
+      console.log(error);
+
+    }
+
+  }
 );
 
 
-/* ==================================
-   JARVIS CORE
-================================== */
+/* ================================
+   ORB ALSO STARTS MICROPHONE
+================================ */
 
 orb.addEventListener(
   "click",
-  listen
+  function () {
+
+    if (!recognition) return;
+
+    try {
+
+      recognition.start();
+
+    } catch(error) {
+
+      console.log(error);
+
+    }
+
+  }
 );
